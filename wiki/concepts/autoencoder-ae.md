@@ -9,6 +9,7 @@ last_updated: 2026-04-10
 sources:
   - 异常检测综合笔记集合
   - PyOD 2 论文
+confidence: high
 ---
 
 # 自编码器 AE
@@ -89,14 +90,14 @@ PyOD 2 包含 AutoEncoder 作为其 12 个深度学习模型之一。
 
 ## 相关概念
 
-- [[异常检测]]
-- [[变分自编码器 VAE]]
-- [[生成对抗网络 GAN]]
-- [[PyOD 库]]
-- [[深度学习]]
+- [异常检测](异常检测.md)
+- [变分自编码器 VAE](variational-autoencoder-vae.md)
+- [生成对抗网络 GAN](generative-adversarial-network-gan.md)
+- [PyOD 库](../entities/pyod-library.md)
+- [深度学习](深度学习.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
-- [[PyOD 2 论文]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)
+- [PyOD 2: A Python Library for Outlier Detection with LLM-powered Model Selection](../sources/pyod-2-paper.md)
 - Charu C Aggarwal. (2015). Outlier analysis. In Data mining. Springer, 75-79.

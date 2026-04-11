@@ -4,6 +4,7 @@ original_path: raw/papers/pyod.pdf
 date_added: 2026-04-10
 author: Sihan Chen, Zhuangzhuang Qian, Wingchun Siu, et al.
 tags: [paper, pyod, library, deep-learning, llm]
+confidence: high
 ---
 
 # PyOD 2: A Python Library for Outlier Detection with LLM-powered Model Selection
@@ -145,12 +146,12 @@ clf.fit(X_train)
 
 ## 相关概念
 
-- [[PyOD 库]]
-- [[异常检测]]
-- [[自编码器 AE]]
-- [[变分自编码器 VAE]]
-- [[生成对抗网络 GAN]]
-- [[单类 SVM]]
+- [PyOD 库](../entities/pyod-library.md)
+- [异常检测](../concepts/异常检测.md)
+- [自编码器 AE](../concepts/autoencoder-ae.md)
+- [变分自编码器 VAE](../concepts/variational-autoencoder-vae.md)
+- [生成对抗网络 GAN](../concepts/generative-adversarial-network-gan.md)
+- [单类 SVM](../entities/one-class-svm.md)
 
 ## 参考来源
 

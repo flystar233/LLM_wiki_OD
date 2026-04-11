@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "WebSearch",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(python scripts/calculate_scores.py)",
+      "Bash(python scripts/convert_links.py)",
+      "Bash(python scripts/rename_files.py)",
+      "Bash(python scripts/migrate_query_stats.py)",
+      "Bash(git add:*)",
+      "WebFetch(domain:gist.github.com)"
     ]
   }
 }

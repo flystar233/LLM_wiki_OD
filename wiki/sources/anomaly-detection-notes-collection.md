@@ -4,6 +4,7 @@ original_path: raw/notes/
 date_added: 2026-04-10
 author: 多位作者
 tags: [anomaly-detection, machine-learning, algorithms]
+confidence: medium
 ---
 
 # 异常检测综合笔记集合
@@ -115,10 +116,10 @@ tags: [anomaly-detection, machine-learning, algorithms]
 
 ## 相关概念
 
-- [[异常检测]]
-- [[孤立森林]]
-- [[局部异常因子 LOF]]
-- [[单类 SVM]]
-- [[DBSCAN]]
-- [[阈值方法]]
-- [[评估指标]]
+- [异常检测](../concepts/异常检测.md)
+- [孤立森林](../entities/孤立森林.md)
+- [局部异常因子 LOF](../entities/local-outlier-factor-lof.md)
+- [单类 SVM](../entities/one-class-svm.md)
+- [DBSCAN](../entities/DBSCAN.md)
+- [阈值方法](../concepts/阈值方法.md)
+- [评估指标](../concepts/评估指标.md)

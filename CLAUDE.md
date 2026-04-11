@@ -46,8 +46,26 @@ type: "entity|concept|source|synthesis"
 tags: [tag1, tag2, tag3]
 last_updated: "YYYY-MM-DD"
 sources: ["source1", "source2"]
+confidence: "high|medium|low"
 ---
 ```
+
+#### Confidence 字段说明
+
+`confidence` 字段表示该页面内容的可信度/确定性程度，为**人工标注的主观评级**：
+
+| 等级 | 含义 | 适用场景 |
+|------|------|----------|
+| **high** | 高度可信 | 成熟理论、教科书知识、多方验证的结论 |
+| **medium** | 中等可信 | 单一权威来源、较新但有一定验证的研究 |
+| **low** | 较低可信 | 初步猜想、未经验证的观点、有争议的主张 |
+
+**判断依据**：
+1. **来源权威性** - 顶会论文 vs 博客文章
+2. **交叉验证** - 多个独立来源是否一致
+3. **证据强度** - 是否有充分的实验/数据支持
+4. **共识程度** - 学术界/工业界是否普遍接受
+5. **时效性** - 结论是否过时而被推翻
 
 ### Page Structure
 
@@ -59,6 +77,7 @@ type: entity
 tags: [tag1, tag2]
 last_updated: YYYY-MM-DD
 sources: [source1, source2]
+confidence: high
 ---
 
 # {Entity Name}
@@ -85,6 +104,7 @@ type: concept
 tags: [tag1, tag2]
 last_updated: YYYY-MM-DD
 sources: [source1, source2]
+confidence: high
 ---
 
 # {Concept Name}
@@ -110,6 +130,7 @@ original_path: raw/{path-to-source}
 date_added: YYYY-MM-DD
 author: Author Name
 tags: [tag1, tag2]
+confidence: medium
 ---
 
 # {Source Title}
@@ -143,6 +164,7 @@ Links to entities/concepts mentioned:
 type: synthesis
 last_updated: YYYY-MM-DD
 sources: [source1, source2]
+confidence: medium
 ---
 
 # {Topic}
@@ -194,10 +216,14 @@ Steps:
   1. Read wiki/index.md to find relevant pages
   2. Read relevant wiki pages (not raw sources unless necessary)
   3. Synthesize an answer with citations to wiki pages
-  4. If the answer is valuable, create a new synthesis page in wiki/synthesis/
-  5. Update wiki/index.md if new pages were created
-  6. Append to wiki/log.md - record the query
+  4. **Increment query_count** in wiki/query-stats.md for all cited wiki pages (+1)
+  5. If the answer is valuable, create a new synthesis page in wiki/synthesis/
+  6. Update wiki/index.md if new pages were created
+  7. **Append to wiki/log.md** - only if there was a substantive change to the wiki (new pages, modified content, link changes)
+  8. (Optional) Run Score Workflow to update rankings (only when explicitly requested)
 ```
+
+**关于 log 记录**：如果 query 操作仅增加了 query_count 而没有对 wiki 产生实质性影响（如新增文档、修改内容、改变链接关系），则不需要记录到 log.md。
 
 ### 3. Lint Workflow（健康检查）
 
@@ -212,6 +238,107 @@ Steps:
   6. Suggest new questions and sources to investigate
   7. Append to wiki/log.md - record the lint pass
 ```
+
+### 4. Score Workflow（打分系统）
+
+```
+Trigger: After any page change or on request
+Steps:
+  1. Calculate inbound link count for each page
+  2. Calculate content richness score
+  3. Convert confidence to numerical score
+  4. Retrieve query count from wiki/query-stats.md
+  5. Compute weighted total score
+  6. Update wiki/scores.md with rankings
+  7. Append to wiki/log.md - record the score update
+```
+
+## Wiki Scoring System（打分系统）
+
+### 概述
+
+Wiki 打分系统用于评估和排名 wiki 页面的重要性和质量，总分 **100 分**。
+
+### 指标权重
+
+| 指标 | 权重 | 说明 |
+|------|------|------|
+| **被引用数** | 35% | 类似影响因子，反映知识重要性 |
+| **内容充实度** | 25% | 内容深度和丰富度（非纯字数） |
+| **Confidence** | 25% | 可信度等级 |
+| **被查询数** | 15% | 实际使用频率 |
+
+### 各指标计算方式
+
+#### 1. 被引用数（Inbound Links）
+
+- 统计其他 wiki 页面中 `[[Page Title]]` 的出现次数
+- 不包括 self-references（页面引用自己）
+- **归一化**：将最高引用数映射到 100 分，其他按比例计算
+
+#### 2. 内容充实度（Content Richness）
+
+不是纯字数，而是综合评估内容深度：
+
+| 组件 | 分值 |
+|------|------|
+| **基础分（字数）** | 最多 50 分 |
+| 代码块 | +5 分/个 |
+| 表格 | +10 分/个 |
+| 数学公式（LaTeX） | +3 分/个 |
+| 结构化章节（##、###） | +2 分/个 |
+| 交叉引用（[[...]]） | +1 分/个（唯一） |
+
+**字数基础分计算**：
+- 0-200 字：线性增长（0-20 分）
+- 200-500 字：线性增长（20-40 分）
+- 500-1000 字：线性增长（40-50 分）
+- 1000+ 字：50 分（封顶）
+
+**总分归一化**：将最高充实度映射到 100 分，其他按比例计算
+
+#### 3. Confidence 转换
+
+| confidence | 分值 |
+|------------|------|
+| `high` | 100 分 |
+| `medium` | 60 分 |
+| `low` | 30 分 |
+
+#### 4. 被查询数（Query Count）
+
+- `query_count` 数据集中存储在 `wiki/query-stats.md` 文件中
+- 每次 query 操作后，在 `wiki/query-stats.md` 中给被引用的页面 +1
+- **归一化**：将最高查询数映射到 100 分，其他按比例计算
+
+### 总分计算公式
+
+```
+总分 = (被引用数 × 0.35) + (内容充实度 × 0.25) + (Confidence × 0.25) + (被查询数 × 0.15)
+```
+
+### Query Statistics
+
+`query_count` 数据集中存储在 `wiki/query-stats.md` 文件中，而不是每个页面的 frontmatter。这样可以避免每次查询都修改多个文件。
+
+格式：
+```markdown
+## Query Counts
+
+| 页面路径 | 标题 | query_count |
+|----------|------|-------------|
+| concepts/异常检测.md | 异常检测 | 1 |
+| entities/孤立森林.md | 孤立森林 | 2 |
+...
+```
+
+### Scores.md 格式
+
+`wiki/scores.md` 包含：
+
+1. **总排名表** - 按总分降序排列
+2. **分项排名表** - 各指标单独排名
+3. **趋势** - 与上次打分的变化（可选）
 
 ## Index &amp; Log Format
 
@@ -273,7 +400,7 @@ Operations: `init`, `ingest`, `query`, `lint`, `update`
 - 索引保持最新
 - 日志记录所有操作
 - 矛盾明确标注，不隐藏
-- 文件命名：使用小写连字符，如 `anomaly-detection.md`
+- **文件命名（强制）**：文件名不允许包含空格，使用小写字母、连字符 `-` 和数字；中英文混合时用连字符连接，如 `local-outlier-factor-lof.md`、`isolation-forest-paper.md`
 - 日期：使用 ISO 格式 `YYYY-MM-DD`
 - 标签：小写，空格用连字符
 - Git：频繁提交，使用有意义的提交信息

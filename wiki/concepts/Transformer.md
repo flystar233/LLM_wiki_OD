@@ -3,6 +3,7 @@ type: concept
 tags: [deep-learning, transformer, attention, prediction]
 last_updated: 2026-04-11
 sources: [深度学习异常检测综述论文 2024]
+confidence: high
 ---
 
 # Transformer
@@ -96,12 +97,12 @@ $$
 
 ## 相关概念
 
-- [[注意力机制]]
-- [[长短期记忆网络 LSTM]]
-- [[门控循环单元 GRU]]
-- [[图神经网络 GNN]]
-- [[异常检测]]
+- [注意力机制](注意力机制.md)
+- [长短期记忆网络 LSTM](long-short-term-memory-lstm.md)
+- [门控循环单元 GRU](gated-recurrent-unit-gru.md)
+- [图神经网络 GNN](graph-neural-network-gnn.md)
+- [异常检测](异常检测.md)
 
 ## 参考来源
 
-- [[深度学习异常检测综述论文 2024]]
+- [Deep Learning Advancements in Anomaly Detection: A Comprehensive Survey](../sources/deep-learning-anomaly-detection-survey-2024.md)

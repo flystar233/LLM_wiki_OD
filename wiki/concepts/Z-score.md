@@ -3,6 +3,7 @@ type: concept
 tags: [statistical-method, threshold, z-score, standardization]
 last_updated: 2026-04-11
 sources: [异常检测综合笔记集合]
+confidence: high
 ---
 
 # Z-score
@@ -49,12 +50,12 @@ $$
 
 ## 相关概念
 
-- [[3σ准则]]
-- [[MAD]]
-- [[阈值方法]]
-- [[四分位法]]
-- [[异常检测]]
+- [3σ准则](3σ准则.md)
+- [MAD (Median Absolute Deviation)](MAD.md)
+- [阈值方法](阈值方法.md)
+- [四分位法](四分位法.md)
+- [异常检测](异常检测.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)

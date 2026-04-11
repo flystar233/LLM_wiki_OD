@@ -2,6 +2,7 @@
 type: synthesis
 last_updated: 2026-04-10
 sources: [异常检测综合笔记集合]
+confidence: medium
 ---
 
 # 异常检测算法选择指南
@@ -204,14 +205,14 @@ confirmed_anomalies = screen1 & screen2 & final
 
 ## 相关页面
 
-- [[异常检测]]
-- [[阈值方法]]
-- [[孤立森林]]
-- [[局部异常因子 LOF]]
-- [[单类 SVM]]
-- [[DBSCAN]]
-- [[评估指标]]
+- [异常检测](../concepts/异常检测.md)
+- [阈值方法](../concepts/阈值方法.md)
+- [孤立森林](../entities/孤立森林.md)
+- [局部异常因子 LOF](../entities/local-outlier-factor-lof.md)
+- [单类 SVM](../entities/one-class-svm.md)
+- [DBSCAN](../entities/DBSCAN.md)
+- [评估指标](../concepts/评估指标.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)

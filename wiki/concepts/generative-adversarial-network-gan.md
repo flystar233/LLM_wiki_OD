@@ -3,6 +3,7 @@ type: concept
 tags: [deep-learning, gan, generative-adversarial-network, generative-model]
 last_updated: 2026-04-10
 sources: [异常检测综合笔记集合, PyOD 2 论文]
+confidence: high
 ---
 
 # 生成对抗网络 GAN
@@ -68,14 +69,14 @@ PyOD 2 包含多个基于 GAN 的异常检测模型：
 
 ## 相关概念
 
-- [[异常检测]]
-- [[自编码器 AE]]
-- [[变分自编码器 VAE]]
-- [[PyOD 库]]
-- [[深度学习]]
+- [异常检测](异常检测.md)
+- [自编码器 AE](autoencoder-ae.md)
+- [变分自编码器 VAE](variational-autoencoder-vae.md)
+- [PyOD 库](../entities/pyod-library.md)
+- [深度学习](深度学习.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
-- [[PyOD 2 论文]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)
+- [PyOD 2: A Python Library for Outlier Detection with LLM-powered Model Selection](../sources/pyod-2-paper.md)
 - Ian Goodfellow, et al. (2020). Generative adversarial networks. Commun. ACM 63, 11, 139-144.

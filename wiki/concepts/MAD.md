@@ -3,6 +3,7 @@ type: concept
 tags: [statistical-method, threshold, mad, robust-statistics]
 last_updated: 2026-04-11
 sources: [异常检测综合笔记集合]
+confidence: high
 ---
 
 # MAD (Median Absolute Deviation)
@@ -72,13 +73,13 @@ $$
 
 ## 相关概念
 
-- [[Z-score]]
-- [[3σ准则]]
-- [[阈值方法]]
-- [[四分位法]]
-- [[异常检测]]
+- [Z-score](Z-score.md)
+- [3σ准则](3σ准则.md)
+- [阈值方法](阈值方法.md)
+- [四分位法](四分位法.md)
+- [异常检测](异常检测.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
-- [[深度学习异常检测综述论文 2024]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)
+- [Deep Learning Advancements in Anomaly Detection: A Comprehensive Survey](../sources/deep-learning-anomaly-detection-survey-2024.md)

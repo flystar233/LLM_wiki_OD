@@ -4,6 +4,59 @@ Chronological record of wiki operations.
 
 ---
 
+## [2026-04-11] update | 添加 .gitignore 文件
+
+- Created [.gitignore](../.gitignore) with standard ignore rules:
+  - Python: __pycache__, *.pyc, venv/, etc.
+  - IDE: .idea/, .vscode/, *.swp
+  - Obsidian: .obsidian/
+  - OS: .DS_Store, Thumbs.db
+  - Temporary files: *.tmp, *.bak, *.log
+- Pages modified: [.gitignore](../.gitignore)
+
+---
+
+## [2026-04-11] update | 补充 README.md - 添加 Lint Workflow
+
+- Added **Lint Workflow** section to [README.md](../README.md)
+- Workflows now complete: Ingest → Query → Lint → Score
+- Pages modified: [README.md](../README.md)
+
+---
+
+## [2026-04-11] update | 完善 README.md - 记录项目改进
+
+- **Filled out complete [README.md](../README.md)** with:
+  - Project overview and core value proposition
+  - Full directory structure
+  - **Comparison table** - differences from original LLM Wiki pattern
+  - Page type documentation
+  - Workflow descriptions
+  - Current statistics
+  - Quick start guide
+- **Key improvements documented** vs original LLM Wiki pattern:
+  - Link format: standard Markdown `[Title](path)` instead of Obsidian `[[...]]`
+  - File naming: no spaces, hyphenated lowercase
+  - **Scoring system** - 4-dimensional weighted ranking
+  - **Confidence field** - human-annotated credibility rating
+  - **Centralized query-stats.md** - avoids modifying many files on query
+  - **Selective logging** - only log when there's substantive change
+  - **Helper scripts** - 4 Python scripts for automation
+- Pages modified: [README.md](../README.md)
+
+---
+
+## [2026-04-11] update | 更新 Query Workflow - 无实质影响则不记录 log
+
+- Updated [CLAUDE.md](../CLAUDE.md) Query Workflow:
+  - Added note: only append to log.md if there was a substantive change to the wiki
+  - Defined "substantive change": new pages, modified content, link changes
+  - Query operations that only increment query_count do not need to be logged
+- Updated [Wiki Log](log.md) Usage section with the same guidance
+- **Why**: Keep log.md focused on meaningful wiki changes, reduce noise from simple queries
+
+---
+
 ## [2026-04-11] update | 简化 calculate_scores.py
 
 - **Simplified `scripts/calculate_scores.py`** - removed redundant title matching logic
@@ -257,6 +310,8 @@ Entries follow this format:
 Operations:
 - `init` - Initial setup
 - `ingest` - Adding a new source
-- `query` - Answering a user question
+- `query` - Answering a user question (only when there's a substantive wiki change)
 - `lint` - Health-checking the wiki
 - `update` - Updating existing pages
+
+**Note**: Query operations that only increment `query_count` without modifying wiki content, structure, or links do not need to be logged.

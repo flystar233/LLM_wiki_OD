@@ -4,6 +4,7 @@ original_path: raw/papers/MinerU_markdown_Deep_Learning_2042847317455421440.md
 date_added: 2026-04-11
 author: Haoqi Huang, Ping Wang, Jianhua Pei, Jiacheng Wang, Shahen Alexanian, Dusit Niyato
 tags: [deep-learning, survey, anomaly-detection, 2024]
+confidence: high
 ---
 
 # Deep Learning Advancements in Anomaly Detection: A Comprehensive Survey
@@ -163,11 +164,11 @@ Haoqi Huang, Ping Wang (Fellow, IEEE), Jianhua Pei, Jiacheng Wang, Shahen Alexan
 
 ## 相关页面
 
-- [[异常检测]]
-- [[自编码器 AE]]
-- [[变分自编码器 VAE]]
-- [[生成对抗网络 GAN]]
-- [[无监督学习]]
-- [[半监督学习]]
-- [[聚类]]
-- [[支持向量机 SVM]]
+- [异常检测](../concepts/异常检测.md)
+- [自编码器 AE](../concepts/autoencoder-ae.md)
+- [变分自编码器 VAE](../concepts/variational-autoencoder-vae.md)
+- [生成对抗网络 GAN](../concepts/generative-adversarial-network-gan.md)
+- [无监督学习](../concepts/无监督学习.md)
+- [半监督学习](../concepts/半监督学习.md)
+- [聚类](../concepts/聚类.md)
+- [支持向量机 SVM](../concepts/support-vector-machine-svm.md)

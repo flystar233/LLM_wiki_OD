@@ -3,6 +3,7 @@ type: concept
 tags: [traditional-method, svdd, one-class-classification, hybrid]
 last_updated: 2026-04-11
 sources: [深度学习异常检测综述论文 2024]
+confidence: medium
 ---
 
 # 支持向量数据描述 SVDD
@@ -50,13 +51,13 @@ SVDD 的目标是找到一个能够包围所有（或尽可能多）正常数据
 
 ## 相关概念
 
-- [[支持向量机 SVM]]
-- [[聚类]]
-- [[归一化流]]
-- [[异常检测]]
-- [[变分自编码器 VAE]]
-- [[长短期记忆网络 LSTM]]
+- [支持向量机 SVM](support-vector-machine-svm.md)
+- [聚类](聚类.md)
+- [归一化流](归一化流.md)
+- [异常检测](异常检测.md)
+- [变分自编码器 VAE](variational-autoencoder-vae.md)
+- [长短期记忆网络 LSTM](long-short-term-memory-lstm.md)
 
 ## 参考来源
 
-- [[深度学习异常检测综述论文 2024]]
+- [Deep Learning Advancements in Anomaly Detection: A Comprehensive Survey](../sources/deep-learning-anomaly-detection-survey-2024.md)

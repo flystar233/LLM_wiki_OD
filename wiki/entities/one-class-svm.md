@@ -3,6 +3,7 @@ type: entity
 tags: [algorithm, one-class-svm, svm, semi-supervised]
 last_updated: 2026-04-10
 sources: [异常检测综合笔记集合]
+confidence: high
 ---
 
 # 单类 SVM
@@ -121,11 +122,11 @@ OSVM_decision = OSVM.decision_function(X_test)  # 决策函数值
 
 ## 相关概念
 
-- [[异常检测]]
-- [[局部异常因子 LOF]]
-- [[半监督学习]]
-- [[支持向量机 SVM]]
+- [异常检测](../concepts/异常检测.md)
+- [局部异常因子 LOF](local-outlier-factor-lof.md)
+- [半监督学习](../concepts/半监督学习.md)
+- [支持向量机 SVM](../concepts/support-vector-machine-svm.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)

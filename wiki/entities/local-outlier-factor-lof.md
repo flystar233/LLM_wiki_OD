@@ -3,6 +3,7 @@ type: entity
 tags: [algorithm, LOF, local-outlier-factor, density-based]
 last_updated: 2026-04-10
 sources: [异常检测综合笔记集合]
+confidence: high
 ---
 
 # 局部异常因子 LOF
@@ -114,12 +115,12 @@ sklearn.neighbors.LocalOutlierFactor(
 
 ## 相关概念
 
-- [[异常检测]]
-- [[单类 SVM]]
-- [[DBSCAN]]
-- [[半监督学习]]
-- [[无监督学习]]
+- [异常检测](../concepts/异常检测.md)
+- [单类 SVM](one-class-svm.md)
+- [DBSCAN](DBSCAN.md)
+- [半监督学习](../concepts/半监督学习.md)
+- [无监督学习](../concepts/无监督学习.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)

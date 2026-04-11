@@ -3,6 +3,7 @@ type: concept
 tags: [machine-learning, svm, support-vector-machine, classification]
 last_updated: 2026-04-10
 sources: [异常检测综合笔记集合]
+confidence: high
 ---
 
 # 支持向量机 SVM
@@ -110,12 +111,12 @@ sklearn.svm.OneClassSVM(
 
 ## 相关概念
 
-- [[异常检测]]
-- [[单类 SVM]]
-- [[半监督学习]]
-- [[局部异常因子 LOF]]
-- [[核方法]]
+- [异常检测](异常检测.md)
+- [单类 SVM](../entities/one-class-svm.md)
+- [半监督学习](半监督学习.md)
+- [局部异常因子 LOF](../entities/local-outlier-factor-lof.md)
+- [核方法](核方法.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)

@@ -4,6 +4,7 @@ original_path: raw/papers/isolation_forest.pdf
 date_added: 2026-04-10
 author: Fei Tony Liu, Kai Ming Ting, Zhi-Hua Zhou
 tags: [paper, isolation-forest, anomaly-detection, research]
+confidence: high
 ---
 
 # Isolation-Based Anomaly Detection 论文
@@ -125,10 +126,10 @@ iForest 能够充分利用子采样，这是现有方法无法做到的：
 
 ## 相关概念
 
-- [[孤立森林]]
-- [[异常检测]]
-- [[局部异常因子 LOF]]
-- [[单类 SVM]]
+- [孤立森林](../entities/孤立森林.md)
+- [异常检测](../concepts/异常检测.md)
+- [局部异常因子 LOF](../entities/local-outlier-factor-lof.md)
+- [单类 SVM](../entities/one-class-svm.md)
 
 ## 参考来源
 

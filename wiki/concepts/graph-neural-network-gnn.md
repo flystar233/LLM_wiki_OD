@@ -3,6 +3,7 @@ type: concept
 tags: [deep-learning, graph-neural-network, gnn, prediction]
 last_updated: 2026-04-11
 sources: [深度学习异常检测综述论文 2024]
+confidence: high
 ---
 
 # 图神经网络 GNN
@@ -86,13 +87,13 @@ $$
 
 ## 相关概念
 
-- [[Transformer]]
-- [[注意力机制]]
-- [[聚类]]
-- [[异常检测]]
-- [[归一化流]]
-- [[支持向量数据描述 SVDD]]
+- [Transformer](Transformer.md)
+- [注意力机制](注意力机制.md)
+- [聚类](聚类.md)
+- [异常检测](异常检测.md)
+- [归一化流](归一化流.md)
+- [支持向量数据描述 SVDD](support-vector-data-description-svdd.md)
 
 ## 参考来源
 
-- [[深度学习异常检测综述论文 2024]]
+- [Deep Learning Advancements in Anomaly Detection: A Comprehensive Survey](../sources/deep-learning-anomaly-detection-survey-2024.md)

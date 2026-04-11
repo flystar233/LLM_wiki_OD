@@ -3,6 +3,7 @@ type: concept
 tags: [deep-learning, rnn, gru, time-series]
 last_updated: 2026-04-11
 sources: [深度学习异常检测综述论文 2024]
+confidence: high
 ---
 
 # 门控循环单元 GRU
@@ -53,12 +54,12 @@ GRU 将 LSTM 的输入门和遗忘门合并为一个**更新门**，同时使用
 
 ## 相关概念
 
-- [[长短期记忆网络 LSTM]]
-- [[Transformer]]
-- [[自编码器 AE]]
-- [[变分自编码器 VAE]]
-- [[异常检测]]
+- [长短期记忆网络 LSTM](long-short-term-memory-lstm.md)
+- [Transformer](Transformer.md)
+- [自编码器 AE](autoencoder-ae.md)
+- [变分自编码器 VAE](variational-autoencoder-vae.md)
+- [异常检测](异常检测.md)
 
 ## 参考来源
 
-- [[深度学习异常检测综述论文 2024]]
+- [Deep Learning Advancements in Anomaly Detection: A Comprehensive Survey](../sources/deep-learning-anomaly-detection-survey-2024.md)

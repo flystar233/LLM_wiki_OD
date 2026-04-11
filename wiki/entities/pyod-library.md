@@ -3,6 +3,7 @@ type: entity
 tags: [library, pyod, python, outlier-detection, software]
 last_updated: 2026-04-10
 sources: [PyOD 2 论文]
+confidence: high
 ---
 
 # PyOD 库
@@ -133,15 +134,15 @@ clf.fit(X_train)
 
 ## 相关概念
 
-- [[异常检测]]
-- [[孤立森林]]
-- [[局部异常因子 LOF]]
-- [[单类 SVM]]
-- [[自编码器 AE]]
-- [[变分自编码器 VAE]]
-- [[生成对抗网络 GAN]]
+- [异常检测](../concepts/异常检测.md)
+- [孤立森林](孤立森林.md)
+- [局部异常因子 LOF](local-outlier-factor-lof.md)
+- [单类 SVM](one-class-svm.md)
+- [自编码器 AE](../concepts/autoencoder-ae.md)
+- [变分自编码器 VAE](../concepts/variational-autoencoder-vae.md)
+- [生成对抗网络 GAN](../concepts/generative-adversarial-network-gan.md)
 
 ## 参考来源
 
-- [[PyOD 2 论文]]
+- [PyOD 2: A Python Library for Outlier Detection with LLM-powered Model Selection](../sources/pyod-2-paper.md)
 - Zhao, Y., Nasrullah, Z., & Li, Z. (2019). PyOD: A python toolbox for scalable outlier detection. JMLR 20, 96, 1-7.

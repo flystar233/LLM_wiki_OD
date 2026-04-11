@@ -3,6 +3,7 @@ type: entity
 tags: [algorithm, dbscan, clustering, density-based]
 last_updated: 2026-04-10
 sources: [异常检测综合笔记集合]
+confidence: high
 ---
 
 # DBSCAN
@@ -124,12 +125,12 @@ labels_test[labels_test >= 0] = 1
 
 ## 相关概念
 
-- [[异常检测]]
-- [[孤立森林]]
-- [[局部异常因子 LOF]]
-- [[无监督学习]]
-- [[聚类]]
+- [异常检测](../concepts/异常检测.md)
+- [孤立森林](孤立森林.md)
+- [局部异常因子 LOF](local-outlier-factor-lof.md)
+- [无监督学习](../concepts/无监督学习.md)
+- [聚类](../concepts/聚类.md)
 
 ## 参考来源
 
-- [[异常检测综合笔记集合]]
+- [异常检测综合笔记集合](../sources/anomaly-detection-notes-collection.md)

@@ -3,6 +3,7 @@ type: concept
 tags: [deep-learning, rnn, lstm, time-series]
 last_updated: 2026-04-11
 sources: [深度学习异常检测综述论文 2024]
+confidence: high
 ---
 
 # 长短期记忆网络 LSTM
@@ -91,14 +92,14 @@ $$
 
 ## 相关概念
 
-- [[门控循环单元 GRU]]
-- [[Transformer]]
-- [[注意力机制]]
-- [[自编码器 AE]]
-- [[变分自编码器 VAE]]
-- [[生成对抗网络 GAN]]
-- [[异常检测]]
+- [门控循环单元 GRU](gated-recurrent-unit-gru.md)
+- [Transformer](Transformer.md)
+- [注意力机制](注意力机制.md)
+- [自编码器 AE](autoencoder-ae.md)
+- [变分自编码器 VAE](variational-autoencoder-vae.md)
+- [生成对抗网络 GAN](generative-adversarial-network-gan.md)
+- [异常检测](异常检测.md)
 
 ## 参考来源
 
-- [[深度学习异常检测综述论文 2024]]
+- [Deep Learning Advancements in Anomaly Detection: A Comprehensive Survey](../sources/deep-learning-anomaly-detection-survey-2024.md)
