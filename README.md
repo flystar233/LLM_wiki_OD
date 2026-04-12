@@ -28,7 +28,9 @@ LLM_wiki_OD/
 │   ├── calculate_scores.py        # 计算页面分数和排名
 │   ├── convert_links.py           # 转换链接格式
 │   ├── migrate_query_stats.py     # 迁移 query_count 到统一文件
-│   └── rename_files.py            # 批量重命名文件
+│   ├── rename_files.py            # 批量重命名文件
+│   ├── init.py                    # 初始化 wiki 框架
+│   └── clean.py                   # 清理低质量页面
 ├── raw/                            # 原始资料（不可修改）
 │   ├── articles/
 │   ├── papers/                    # 学术论文（PDF 转 Markdown）
@@ -59,7 +61,8 @@ LLM_wiki_OD/
 | **Confidence 字段** | 无 | ✅ 有（high/medium/low） | 人工标注内容可信度，用于质量评估 |
 | **Query Count 管理** | 无（或在各页面 frontmatter） | ✅ 集中在 `wiki/query-stats.md` | 避免每次查询都修改多个文件，节省 token，简化 git 历史 |
 | **Log 记录策略** | 每次 query 都记录 | ✅ 仅在有实质影响时记录 | 减少 log 噪音，仅记录：新页面、内容修改、链接变更 |
-| **辅助脚本** | 无 | ✅ 4 个 Python 脚本 | 自动化常见维护任务 |
+| **Skill 命令** | 无 | ✅ 6 个 skill 命令 | `/init`, `/ingest`, `/query`, `/lint`, `/score`, `/clean` |
+| **辅助脚本** | 无 | ✅ 6 个 Python 脚本 | 自动化常见维护任务 |
 
 ---
 
@@ -135,17 +138,36 @@ Steps:
 
 ---
 
+## Skill 命令
+
+项目提供了 6 个 skill 命令来自动化常见工作流：
+
+| 命令 | 说明 | 示例用法 |
+|------|------|---------|
+| **`/init`** | 初始化新的 LLM wiki 框架 | `/init` 或 `/init --domain "Machine Learning"` |
+| **`/ingest`** | 摄入新资料到 wiki | `/ingest raw/articles/my-article.md` |
+| **`/query`** | 查询知识库 | `/query What is Isolation Forest?` |
+| **`/lint`** | 检查 wiki 质量问题 | `/lint` |
+| **`/score`** | 运行评分系统更新排名 | `/score` |
+| **`/clean`** | 清理低质量页面（保留 N 页） | `/clean` 或 `/clean --max-pages 100 --dry-run` |
+
+---
+
 ## 当前统计
 
-（截至 2026-04-11）
+（截至 2026-04-12）
 
 | 指标 | 数量 |
 |------|------|
 | **Wiki 页面总数** | 37 |
 | - Entity 页面 | 5 |
-| - Concept 页面 | 24 |
+| - Concept 页面 | 27 |
 | - Source 页面 | 4 |
 | - Synthesis 页面 | 1 |
+| **Skill 命令** | 6 个 |
+| - `/init`, `/ingest`, `/query` |
+| - `/lint`, `/score`, `/clean` |
+| **辅助脚本** | 6 个 |
 | **原始资料** | 10 份 |
 | - 笔记 | 7 篇 |
 | - 论文 | 3 篇 |
@@ -164,9 +186,12 @@ Steps:
 ### 构建你自己的 LLM Wiki
 
 1. 复制本框架
-2. 修改 `CLAUDE.md` 以适应你的领域
+2. 使用 `/init` 命令初始化：
+   - 纯初始化：`/init`
+   - 自定义领域：`/init --domain "Your Domain Name"`
 3. 把第一批资料放入 `raw/`
-4. 告诉 LLM："Ingest these!"
+4. 使用 `/ingest` 命令摄入资料：
+   - `/ingest raw/articles/your-article.md`
 
 详细步骤请参考：[LLM Wiki 构建培训文档.md](LLM%20Wiki%20构建培训文档.md)
 

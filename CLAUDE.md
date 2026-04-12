@@ -253,6 +253,27 @@ Steps:
   7. Append to wiki/log.md - record the score update
 ```
 
+### 5. Clean Workflow
+
+```
+Trigger: On request or when wiki size exceeds limit
+Steps:
+  1. Count total wiki pages in entities/, concepts/, sources/, synthesis/ directories
+  2. If page count ≤ max-pages (default 500): Report and exit, no action needed
+  3. If page count > max-pages:
+     - Read wiki/scores.md to get total rankings
+     - Identify the lowest-scoring pages to delete (N = total - max-pages)
+     - Delete those wiki page files
+     - For all remaining wiki pages: Remove any links referencing the deleted pages
+     - Update wiki/index.md - remove deleted pages from the index
+     - Update wiki/query-stats.md - remove entries for deleted pages
+     - Append to wiki/log.md - record the clean operation with list of deleted pages
+```
+
+Options:
+- `--max-pages <number>`: Specify maximum number of pages to keep (default: 500)
+- `--dry-run`: Show what would be deleted without making changes
+
 ## Wiki Scoring System
 
 ### Overview
@@ -380,7 +401,7 @@ Entry format:
 - Pages modified: [Page1](path/to/page1.md), [Page2](path/to/page2.md)
 ```
 
-Operations: `init`, `ingest`, `query`, `lint`, `update`
+Operations: `init`, `ingest`, `query`, `lint`, `score`, `clean`, `update`
 
 ## LLM Behavior Guidelines
 
