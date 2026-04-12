@@ -89,8 +89,8 @@ Brief description.
 - Attribute 2: Value
 
 ## Relationships
-- Related to: [[Other Entity]]
-- Mentioned in: [[Source Summary]]
+- Related to: [Other Entity](entities/other-entity.md)
+- Mentioned in: [Source Summary](sources/source-summary.md)
 
 ## Notes
 ...
@@ -118,7 +118,7 @@ Definition and explanation.
 ...
 
 ## Related Concepts
-- [[Related Concept]]
+- [Related Concept](concepts/related-concept.md)
 ```
 
 #### Source Summaries (`wiki/sources/`)
@@ -153,8 +153,8 @@ Comprehensive summary...
 
 ## References
 Links to entities/concepts mentioned:
-- [[Entity 1]]
-- [[Concept 1]]
+- [Entity 1](entities/entity-1.md)
+- [Concept 1](concepts/concept-1.md)
 ```
 
 #### Synthesis Pages (`wiki/synthesis/`)
@@ -186,8 +186,8 @@ Where sources differ.
 
 - Detailed, technical, precise, exposing key points
 - Use bullet lists for readability
-- Extensive cross-references using `[[Page Title]]` format (Obsidian-style)
-- Explicitly标注 contradictions between sources
+- Extensive cross-references using standard Markdown link format `[Page Title](path/to/page.md)`
+- Explicitly label contradictions between sources
 - Label confidence levels for claims
 
 ## Workflows
@@ -272,7 +272,7 @@ The wiki scoring system evaluates and ranks wiki pages by importance and quality
 
 #### 1. Inbound Links
 
-- Count occurrences of `[[Page Title]]` in other wiki pages
+- Count occurrences of `[Page Title](path)` links in other wiki pages
 - Excludes self-references (page referencing itself)
 - **Normalization**: Map highest link count to 100 points, others scaled proportionally
 
@@ -287,7 +287,7 @@ Not just word count, but comprehensive assessment of content depth:
 | Tables | +10 points each |
 | Math formulas (LaTeX) | +3 points each |
 | Structured sections (##, ###) | +2 points each |
-| Cross-references ([[...]]) | +1 point each (unique) |
+| Cross-references ([...](...)) | +1 point each (unique) |
 
 **Word count base score calculation**:
 - 0-200 words: Linear growth (0-20 points)
@@ -356,16 +356,16 @@ Last updated: YYYY-MM-DD
 Brief description of this wiki.
 
 ## Entities
-- [[Entity Name]] - One-line description
+- [Entity Name](entities/entity-name.md) - One-line description
 
 ## Concepts
-- [[Concept Name]] - One-line description
+- [Concept Name](concepts/concept-name.md) - One-line description
 
 ## Sources
-- [[Source Title]] - One-line summary (YYYY-MM-DD)
+- [Source Title](sources/source-title.md) - One-line summary (YYYY-MM-DD)
 
 ## Synthesis
-- [[Topic]] - One-line description
+- [Topic](synthesis/topic.md) - One-line description
 ```
 
 ### log.md
@@ -377,7 +377,7 @@ Entry format:
 ## [YYYY-MM-DD] {operation} | {title}
 
 - Details about what was done
-- Pages modified: [[Page1]], [[Page2]]
+- Pages modified: [Page1](path/to/page1.md), [Page2](path/to/page2.md)
 ```
 
 Operations: `init`, `ingest`, `query`, `lint`, `update`
