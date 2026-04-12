@@ -106,7 +106,6 @@ Steps:
   5. 如果答案有价值，创建新的 synthesis 页面
   6. 更新 wiki/index.md（如需要）
   7. **追加 wiki/log.md** - 仅当有实质性改变时
-  8. (Optional) 运行 Score Workflow（仅在明确要求时）
 ```
 
 ### 3. Lint Workflow（健康检查）
@@ -134,6 +133,23 @@ Steps:
   4. 从 wiki/query-stats.md 读取查询数
   5. 计算加权总分
   6. 更新 wiki/scores.md
+```
+
+### 5. Clean Workflow（清理）
+
+```
+Trigger: 按需或 wiki 大小超过限制
+Steps:
+  1. 统计 entities/、concepts/、sources/、synthesis/ 目录下的 wiki 页面总数
+  2. 如果页面数 ≤ max-pages（默认 500）：报告并退出，无需操作
+  3. 如果页面数 > max-pages：
+     - 读取 wiki/scores.md 获取总排名
+     - 识别要删除的最低分页面（N = 总数 - max-pages）
+     - 删除这些 wiki 页面文件
+     - 对所有剩余 wiki 页面：移除指向被删页面的链接
+     - 更新 wiki/index.md - 从索引中移除被删页面
+     - 更新 wiki/query-stats.md - 移除被删页面的条目
+     - 追加 wiki/log.md - 记录清理操作和被删页面列表
 ```
 
 ---

@@ -220,7 +220,6 @@ Steps:
   5. If the answer is valuable, create a new synthesis page in wiki/synthesis/
   6. Update wiki/index.md if new pages were created
   7. **Append to wiki/log.md** - only if there was a substantive change to the wiki (new pages, modified content, link changes)
-  8. (Optional) Run Score Workflow to update rankings (only when explicitly requested)
 ```
 
 **About log recording**: If a query operation only increments query_count without substantive changes to the wiki (such as new documents, content modifications, or link relationship changes), it does not need to be recorded in log.md.
