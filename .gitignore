@@ -42,7 +42,8 @@ env/
 Thumbs.db
 
 # Temporary files
-.claude
+.claude/*
+!.claude/skills/
 *.tmp
 *.bak
 *.log
