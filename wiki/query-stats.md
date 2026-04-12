@@ -13,10 +13,10 @@ Update this file instead of modifying individual page frontmatter.
 
 | 页面路径 | 标题 | query_count |
 |----------|------|-------------|
-| concepts/3σ准则.md | 3σ准则 | 0 |
+| concepts/3σ准则.md | 3σ准则 | 1 |
 | concepts/MAD.md | MAD (Median Absolute Deviation) | 1 |
 | concepts/Transformer.md | Transformer | 1 |
-| concepts/Z-score.md | Z-score | 1 |
+| concepts/Z-score.md | Z-score | 2 |
 | concepts/autoencoder-ae.md | 自编码器 AE | 1 |
 | concepts/gated-recurrent-unit-gru.md | 门控循环单元 GRU | 0 |
 | concepts/generative-adversarial-network-gan.md | 生成对抗网络 GAN | 1 |
@@ -38,7 +38,7 @@ Update this file instead of modifying individual page frontmatter.
 | concepts/监督学习.md | 监督学习 | 0 |
 | concepts/聚类.md | 聚类 | 0 |
 | concepts/评估指标.md | 评估指标 | 0 |
-| concepts/阈值方法.md | 阈值方法 | 1 |
+| concepts/阈值方法.md | 阈值方法 | 2 |
 | concepts/随机森林.md | 随机森林 | 0 |
 | entities/DBSCAN.md | DBSCAN | 1 |
 | entities/local-outlier-factor-lof.md | 局部异常因子 LOF | 1 |

@@ -1,18 +1,18 @@
-# LLM Wiki Schema — Agent Schema &amp; Conventions
+# LLM Wiki Schema — Agent Schema & Conventions
 
-本文档定义了 LLM agent 应如何维护此知识库。它是**模式层（schema layer）**，使 wiki 成为一个纪律严明、不断积累的知识产物，而非零散笔记的集合。
+This document defines how an LLM agent should maintain this knowledge base. It is the **schema layer** that makes the wiki a disciplined, accumulating knowledge product rather than a collection of scattered notes.
 
 ## Domain Scope
 
-本 wiki 专注于**异常检测（Anomaly Detection）**。核心主题包括：
+This wiki focuses on **Anomaly Detection**. Core topics include:
 
-- 传统异常检测范式（统计方法、基于距离、基于密度）
-- 机器学习方法（监督学习、无监督学习、半监督学习）
-- 深度学习方法（基于重建、基于预测、混合方法）
-- 关键架构与训练策略
-- 评估方法与基准测试
-- 工业界应用与案例研究
-- 开放问题与研究前沿
+- Traditional anomaly detection paradigms (statistical methods, distance-based, density-based)
+- Machine learning methods (supervised, unsupervised, semi-supervised)
+- Deep learning methods (reconstruction-based, prediction-based, hybrid approaches)
+- Key architectures and training strategies
+- Evaluation methods and benchmarks
+- Industry applications and case studies
+- Open problems and research frontiers
 
 ## Directory Structure
 
@@ -38,7 +38,7 @@ LLM_wiki_OD/
 
 ### Frontmatter
 
-每个 wiki 页面应包含 YAML frontmatter：
+Each wiki page should include YAML frontmatter:
 
 ```yaml
 ---
@@ -50,22 +50,22 @@ confidence: "high|medium|low"
 ---
 ```
 
-#### Confidence 字段说明
+#### Confidence Field
 
-`confidence` 字段表示该页面内容的可信度/确定性程度，为**人工标注的主观评级**：
+The `confidence` field indicates the credibility/certainty level of the page content, as a **manually annotated subjective rating**:
 
-| 等级 | 含义 | 适用场景 |
-|------|------|----------|
-| **high** | 高度可信 | 成熟理论、教科书知识、多方验证的结论 |
-| **medium** | 中等可信 | 单一权威来源、较新但有一定验证的研究 |
-| **low** | 较低可信 | 初步猜想、未经验证的观点、有争议的主张 |
+| Level | Meaning | Use Cases |
+|-------|---------|-----------|
+| **high** | Highly credible | Mature theories, textbook knowledge, multi-verified conclusions |
+| **medium** | Moderately credible | Single authoritative source, newer research with some validation |
+| **low** | Less credible | Preliminary conjectures, unvalidated claims, contested assertions |
 
-**判断依据**：
-1. **来源权威性** - 顶会论文 vs 博客文章
-2. **交叉验证** - 多个独立来源是否一致
-3. **证据强度** - 是否有充分的实验/数据支持
-4. **共识程度** - 学术界/工业界是否普遍接受
-5. **时效性** - 结论是否过时而被推翻
+**Judgment criteria**:
+1. **Source authority** - Top conference papers vs blog posts
+2. **Cross-validation** - Consistency across multiple independent sources
+3. **Evidence strength** - Sufficient experimental/data support
+4. **Consensus level** - General acceptance in academia/industry
+5. **Timeliness** - Whether conclusions have been outdated and overturned
 
 ### Page Structure
 
@@ -149,7 +149,7 @@ confidence: medium
 Comprehensive summary...
 
 ## Quotes
-&gt; Important quote
+> Important quote
 
 ## References
 Links to entities/concepts mentioned:
@@ -184,15 +184,15 @@ Where sources differ.
 
 ### Writing Style
 
-- 详细、技术性、精确、暴露要点
-- 使用要点列表提升可读性
-- 大量使用 `[[Page Title]]` 格式进行交叉引用（Obsidian-style）
-- 明确标注来源之间的矛盾
-- 对声明标注可信度等级
+- Detailed, technical, precise, exposing key points
+- Use bullet lists for readability
+- Extensive cross-references using `[[Page Title]]` format (Obsidian-style)
+- Explicitly标注 contradictions between sources
+- Label confidence levels for claims
 
 ## Workflows
 
-### 1. Ingest Workflow（添加新源）
+### 1. Ingest Workflow
 
 ```
 Input: New source file in raw/ directory
@@ -208,7 +208,7 @@ Steps:
   9. Report: pages created, pages updated, contradictions found
 ```
 
-### 2. Query Workflow（回答问题）
+### 2. Query Workflow
 
 ```
 Input: User question
@@ -223,9 +223,9 @@ Steps:
   8. (Optional) Run Score Workflow to update rankings (only when explicitly requested)
 ```
 
-**关于 log 记录**：如果 query 操作仅增加了 query_count 而没有对 wiki 产生实质性影响（如新增文档、修改内容、改变链接关系），则不需要记录到 log.md。
+**About log recording**: If a query operation only increments query_count without substantive changes to the wiki (such as new documents, content modifications, or link relationship changes), it does not need to be recorded in log.md.
 
-### 3. Lint Workflow（健康检查）
+### 3. Lint Workflow
 
 ```
 Trigger: Periodic or on request
@@ -239,7 +239,7 @@ Steps:
   7. Append to wiki/log.md - record the lint pass
 ```
 
-### 4. Score Workflow（打分系统）
+### 4. Score Workflow
 
 ```
 Trigger: After any page change or on request
@@ -253,94 +253,94 @@ Steps:
   7. Append to wiki/log.md - record the score update
 ```
 
-## Wiki Scoring System（打分系统）
+## Wiki Scoring System
 
-### 概述
+### Overview
 
-Wiki 打分系统用于评估和排名 wiki 页面的重要性和质量，总分 **100 分**。
+The wiki scoring system evaluates and ranks wiki pages by importance and quality, with a maximum score of **100 points**.
 
-### 指标权重
+### Metric Weights
 
-| 指标 | 权重 | 说明 |
-|------|------|------|
-| **被引用数** | 35% | 类似影响因子，反映知识重要性 |
-| **内容充实度** | 25% | 内容深度和丰富度（非纯字数） |
-| **Confidence** | 25% | 可信度等级 |
-| **被查询数** | 15% | 实际使用频率 |
+| Metric | Weight | Description |
+|--------|--------|-------------|
+| **Inbound Links** | 35% | Like impact factor, reflects knowledge importance |
+| **Content Richness** | 25% | Content depth and richness (not just word count) |
+| **Confidence** | 25% | Credibility level |
+| **Query Count** | 15% | Actual usage frequency |
 
-### 各指标计算方式
+### Metric Calculation Methods
 
-#### 1. 被引用数（Inbound Links）
+#### 1. Inbound Links
 
-- 统计其他 wiki 页面中 `[[Page Title]]` 的出现次数
-- 不包括 self-references（页面引用自己）
-- **归一化**：将最高引用数映射到 100 分，其他按比例计算
+- Count occurrences of `[[Page Title]]` in other wiki pages
+- Excludes self-references (page referencing itself)
+- **Normalization**: Map highest link count to 100 points, others scaled proportionally
 
-#### 2. 内容充实度（Content Richness）
+#### 2. Content Richness
 
-不是纯字数，而是综合评估内容深度：
+Not just word count, but comprehensive assessment of content depth:
 
-| 组件 | 分值 |
-|------|------|
-| **基础分（字数）** | 最多 50 分 |
-| 代码块 | +5 分/个 |
-| 表格 | +10 分/个 |
-| 数学公式（LaTeX） | +3 分/个 |
-| 结构化章节（##、###） | +2 分/个 |
-| 交叉引用（[[...]]） | +1 分/个（唯一） |
+| Component | Points |
+|-----------|--------|
+| **Base score (word count)** | Max 50 points |
+| Code blocks | +5 points each |
+| Tables | +10 points each |
+| Math formulas (LaTeX) | +3 points each |
+| Structured sections (##, ###) | +2 points each |
+| Cross-references ([[...]]) | +1 point each (unique) |
 
-**字数基础分计算**：
-- 0-200 字：线性增长（0-20 分）
-- 200-500 字：线性增长（20-40 分）
-- 500-1000 字：线性增长（40-50 分）
-- 1000+ 字：50 分（封顶）
+**Word count base score calculation**:
+- 0-200 words: Linear growth (0-20 points)
+- 200-500 words: Linear growth (20-40 points)
+- 500-1000 words: Linear growth (40-50 points)
+- 1000+ words: 50 points (capped)
 
-**总分归一化**：将最高充实度映射到 100 分，其他按比例计算
+**Total normalization**: Map highest richness to 100 points, others scaled proportionally
 
-#### 3. Confidence 转换
+#### 3. Confidence Conversion
 
-| confidence | 分值 |
-|------------|------|
-| `high` | 100 分 |
-| `medium` | 60 分 |
-| `low` | 30 分 |
+| confidence | Points |
+|------------|--------|
+| `high` | 100 points |
+| `medium` | 60 points |
+| `low` | 30 points |
 
-#### 4. 被查询数（Query Count）
+#### 4. Query Count
 
-- `query_count` 数据集中存储在 `wiki/query-stats.md` 文件中
-- 每次 query 操作后，在 `wiki/query-stats.md` 中给被引用的页面 +1
-- **归一化**：将最高查询数映射到 100 分，其他按比例计算
+- `query_count` data is stored in `wiki/query-stats.md` file
+- After each query operation, increment referenced pages by +1 in `wiki/query-stats.md`
+- **Normalization**: Map highest query count to 100 points, others scaled proportionally
 
-### 总分计算公式
+### Total Score Formula
 
 ```
-总分 = (被引用数 × 0.35) + (内容充实度 × 0.25) + (Confidence × 0.25) + (被查询数 × 0.15)
+Total Score = (Inbound Links × 0.35) + (Content Richness × 0.25) + (Confidence × 0.25) + (Query Count × 0.15)
 ```
 
 ### Query Statistics
 
-`query_count` 数据集中存储在 `wiki/query-stats.md` 文件中，而不是每个页面的 frontmatter。这样可以避免每次查询都修改多个文件。
+`query_count` data is stored in `wiki/query-stats.md` file, not in each page's frontmatter. This avoids modifying multiple files on each query.
 
-格式：
+Format:
 ```markdown
 ## Query Counts
 
-| 页面路径 | 标题 | query_count |
-|----------|------|-------------|
-| concepts/异常检测.md | 异常检测 | 1 |
-| entities/孤立森林.md | 孤立森林 | 2 |
+| Page Path | Title | query_count |
+|-----------|-------|-------------|
+| concepts/anomaly-detection.md | Anomaly Detection | 1 |
+| entities/isolation-forest.md | Isolation Forest | 2 |
 ...
 ```
 
-### Scores.md 格式
+### Scores.md Format
 
-`wiki/scores.md` 包含：
+`wiki/scores.md` contains:
 
-1. **总排名表** - 按总分降序排列
-2. **分项排名表** - 各指标单独排名
-3. **趋势** - 与上次打分的变化（可选）
+1. **Total ranking table** - sorted by total score descending
+2. **Individual metric rankings** - separate rankings for each metric
+3. **Trends** - changes from previous scoring (optional)
 
-## Index &amp; Log Format
+## Index & Log Format
 
 ### index.md
 
@@ -384,26 +384,92 @@ Operations: `init`, `ingest`, `query`, `lint`, `update`
 
 ## LLM Behavior Guidelines
 
-1. **对事实保持保守** — 如不确定，明确说明
-2. **始终引用来源** — 每个声明都应追溯到源
-3. **标注矛盾** — 当来源冲突时，同时记录两种观点
-4. **保留历史** — 永不删除页面，可标记为过时
-5. **增量更新** — 更新现有页面而非重新创建
-6. **积极交叉引用** — 双向链接相关概念
-7. **标注知识空白** — 指出缺失或未充分探索的内容
-8. **更新 index.md 和 log.md** — 每次操作都必须更新索引和日志
+### Wiki Maintenance Guidelines
+
+1. **Be conservative with facts** — If uncertain, state explicitly
+2. **Always cite sources** — Every claim should be traceable to a source
+3. **Label contradictions** — When sources conflict, record both views
+4. **Preserve history** — Never delete pages, can mark as outdated
+5. **Incremental updates** — Update existing pages rather than recreating
+6. **Active cross-referencing** — Bidirectional links to related concepts
+7. **Label knowledge gaps** — Point out missing or underexplored content
+8. **Update index.md and log.md** — Must update index and log on every operation
+
+### Coding Guidelines
+
+These guidelines reduce common LLM coding mistakes. Tradeoff: These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+
+#### 1. Think Before Coding
+
+Don't assume. Don't hide confusion. Surface tradeoffs.
+
+Before implementing:
+
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them - don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
+
+#### 2. Simplicity First
+
+Minimum code that solves the problem. Nothing speculative.
+
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+- Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+#### 3. Surgical Changes
+
+Touch only what you must. Clean up only your own mess.
+
+When editing existing code:
+
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it - don't delete it.
+
+When your changes create orphans:
+
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+The test: Every changed line should trace directly to the user's request.
+
+#### 4. Goal-Driven Execution
+
+Define success criteria. Loop until verified.
+
+Transform tasks into verifiable goals:
+
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
+These guidelines are working if: fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
 
 ## Quality Standards
 
-- 不允许无支持的声明
-- 每个页面都应有入站链接（除非是新创建的）
-- 索引保持最新
-- 日志记录所有操作
-- 矛盾明确标注，不隐藏
-- **文件命名（强制）**：文件名不允许包含空格，使用小写字母、连字符 `-` 和数字；中英文混合时用连字符连接，如 `local-outlier-factor-lof.md`、`isolation-forest-paper.md`
-- 日期：使用 ISO 格式 `YYYY-MM-DD`
-- 标签：小写，空格用连字符
-- Git：频繁提交，使用有意义的提交信息
+- No unsupported claims allowed
+- Every page should have inbound links (unless newly created)
+- Index stays up to date
+- Log records all operations
+- Contradictions clearly labeled, not hidden
+- **File naming (required)**: No spaces in filenames, use lowercase letters, hyphens `-`, and numbers; for mixed Chinese-English, connect with hyphens, e.g., `local-outlier-factor-lof.md`, `isolation-forest-paper.md`
+- Dates: Use ISO format `YYYY-MM-DD`
+- Tags: lowercase, spaces with hyphens
+- Git: Commit frequently, use meaningful commit messages
 
 ## User Responsibilities
 
