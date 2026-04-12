@@ -84,7 +84,7 @@ def calculate_content_richness(content):
     tables = len(table_lines) // 3 if len(table_lines) >= 3 else 0
     math_formulas = len(re.findall(r'\$\$[\s\S]*?\$\$|\$[^\$]+\$', main_content))
     sections = len(re.findall(r'^##+\s+.+$', main_content, re.MULTILINE))
-    cross_refs = set(re.findall(r'\[\[([^\]]+)\]\]', main_content))
+    cross_refs = set(re.findall(r'\[([^\]]+)\]\(([^)]+)\)', main_content))
 
     richness = base_score + (code_blocks * 5) + (tables * 10) + \
                (math_formulas * 3) + (sections * 2) + len(cross_refs)

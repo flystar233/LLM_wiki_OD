@@ -4,6 +4,15 @@ Chronological record of wiki operations.
 
 ---
 
+## [2026-04-12] clean | Wiki cleanup
+
+- Deleted 1 lowest-scoring pages (max pages: 37)
+- Deleted pages:
+  - [test-dummy-concept](concepts/test-dummy-concept-2.md) (score: 10.1)
+
+
+---
+
 ## [2026-04-11] update | 添加 .gitignore 文件
 
 - Created [.gitignore](../.gitignore) with standard ignore rules:
@@ -315,3 +324,9 @@ Operations:
 - `update` - Updating existing pages
 
 **Note**: Query operations that only increment `query_count` without modifying wiki content, structure, or links do not need to be logged.
+
+## [2026-04-12] clean | Wiki cleanup
+
+- Deleted 1 lowest-scoring pages (max pages: 37)
+- Deleted pages:
+  - [test-dummy-concept](concepts/test-dummy-concept.md) (score: 10.1)

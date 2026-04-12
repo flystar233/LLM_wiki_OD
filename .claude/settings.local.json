@@ -7,6 +7,13 @@
       "Bash(python scripts/convert_links.py)",
       "Bash(python scripts/rename_files.py)",
       "Bash(python scripts/migrate_query_stats.py)",
+      "Bash(python scripts/clean.py)",
+      "Bash(python scripts/clean.py --dry-run)",
+      "Bash(python scripts/clean.py --max-pages *)",
+      "Bash(python scripts/clean.py --max-pages * --dry-run)",
+      "Bash(python scripts/init.py)",
+      "Bash(python scripts/init.py --domain *)",
+      "Bash(python scripts/init.py --force)",
       "Bash(git add:*)",
       "WebFetch(domain:gist.github.com)"
     ]
